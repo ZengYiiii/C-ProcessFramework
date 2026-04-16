@@ -1,0 +1,21 @@
+[package]
+name = "flow-designer"
+version = "0.1.0"
+description = "ProcessFramework 可视化流程设计器"
+authors = ["ProcessFramework"]
+edition = "2021"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tera = "1"
+chrono = "0.4"
+
+# Tauri 依赖 (启用后取消注释)
+# tauri = { version = "2", features = [] }
+# tauri-build = { version = "2", features = [] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

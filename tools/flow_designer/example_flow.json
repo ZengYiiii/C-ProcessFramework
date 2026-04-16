@@ -1,0 +1,76 @@
+{
+  "flow": {
+    "name": "door_monitor",
+    "version": "1.0",
+    "nodes": [
+      {
+        "id": "n1",
+        "type": "Process",
+        "name": "sensor_reader",
+        "display_name": "传感器采集",
+        "parent": null,
+        "properties": {
+          "period_ms": "200"
+        },
+        "position": {
+          "x": 100.0,
+          "y": 200.0
+        },
+        "inputs": [],
+        "outputs": [
+          "sensor_data"
+        ]
+      },
+      {
+        "id": "n2",
+        "type": "Process",
+        "name": "state_detector",
+        "display_name": "状态检测",
+        "parent": null,
+        "properties": {},
+        "position": {
+          "x": 400.0,
+          "y": 200.0
+        },
+        "inputs": [
+          "sensor_data"
+        ],
+        "outputs": [
+          "state_changed"
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "id": "c1",
+        "from_node": "n1",
+        "from_port": "sensor_data",
+        "to_node": "n2",
+        "to_port": "sensor_data",
+        "conn_type": "Event"
+      }
+    ],
+    "events": [
+      {
+        "id": 1,
+        "name": "EVT_SENSOR_DATA",
+        "data_type": "F32",
+        "description": "传感器数据事件"
+      },
+      {
+        "id": 2,
+        "name": "EVT_DOOR_STATE_CHG",
+        "data_type": "I32",
+        "description": "门状态变化事件"
+      }
+    ],
+    "config": {
+      "max_processes": 16,
+      "max_events": 16,
+      "max_subscriptions": 32,
+      "max_timers": 8,
+      "tick_rate_hz": 1000,
+      "target": "both"
+    }
+  }
+}
