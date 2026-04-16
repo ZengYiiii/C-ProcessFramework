@@ -1,4 +1,25 @@
-CLAUDE.md
+# Rust 构建产物
+target/
 
+# Node.js
+node_modules/
+ui/dist/
 
+# C 构建产物
+build/
+*.o
+*.exe
+*.obj
 
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# Tauri 生成
+src-tauri/gen/
+src-tauri/icons/android/
+src-tauri/icons/ios/
